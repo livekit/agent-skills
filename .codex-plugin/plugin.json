@@ -1,6 +1,6 @@
 {
   "name": "livekit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Build, test, and run AI voice agents on LiveKit Cloud. Create an agent, connect it to a phone number, test it with simulated calls, and find out why a call went wrong. Includes skills that teach your coding agent the LiveKit Agents SDK for Python and Node.js.",
   "author": {
     "name": "LiveKit",
@@ -105,7 +105,7 @@
         }
       },
       "publication": {
-        "release_notes": "First release: the LiveKit skills for building, testing, debugging and deploying voice agents, plus the LiveKit API MCP server for reading sessions and simulations and managing LiveKit Cloud projects."
+        "release_notes": "The LiveKit API tools no longer take or return credentials, such as SIP trunk passwords and recording storage keys. Tools that email people or call external URLs are marked open-world. The skills cover interruptions and key presses in audio scenarios, the built-in STT and TTS fallbacks, and the default LLM for new agents."
       }
     }
   }
