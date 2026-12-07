@@ -229,6 +229,7 @@ of bad results.
 ## Related skills
 
 - Reading results, triaging failures, auditing evals: `reviewing-livekit-eval-results`
+- Acting on the results automatically, on a schedule: `improving-livekit-agents`
 - Changing the agent: `building-livekit-agents`
 - Pre-launch testing, and turning a failing session into a scenario: `writing-livekit-scenarios`
 - Recording settings and session data: `operating-livekit-agents`

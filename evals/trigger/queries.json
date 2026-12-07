@@ -325,7 +325,8 @@
  {
   "q": "we launch friday, what should i check before real callers hit it",
   "expect": [
-   "writing-livekit-scenarios"
+   "writing-livekit-scenarios",
+   "operating-livekit-agents"
   ]
  },
  {
@@ -484,7 +485,8 @@
  {
   "q": "What are the biggest opportunities to improve my agent",
   "expect": [
-   "reviewing-livekit-eval-results"
+   "reviewing-livekit-eval-results",
+   "building-livekit-agents"
   ]
  },
  {
@@ -503,6 +505,49 @@
   "q": "p95 latency jumped after this morning's deploy, what happened",
   "expect": [
    "operating-livekit-agents"
+  ]
+ },
+ {
+  "q": "fix whatever is failing my evals the most and open a PR, don't deploy anything",
+  "expect": [
+   "reviewing-livekit-eval-results"
+  ]
+ },
+ {
+  "q": "set up a self-improving loop for {agent} that runs every morning and opens a PR I can review",
+  "expect": [
+   "improving-livekit-agents"
+  ]
+ },
+ {
+  "q": "I want my coding agent to keep improving our voice agent from production calls on its own",
+  "expect": [
+   "improving-livekit-agents"
+  ]
+ },
+ {
+  "q": "check whether last week's improvement PRs actually fixed anything, then take the next biggest failure",
+  "expect": [
+   "reviewing-livekit-eval-results",
+   "improving-livekit-agents"
+  ]
+ },
+ {
+  "q": "run my simulations nightly in github actions",
+  "expect": [
+   "running-livekit-simulations"
+  ]
+ },
+ {
+  "q": "schedule a cron job that restarts the agent worker every night",
+  "expect": [
+   "operating-livekit-agents"
+  ]
+ },
+ {
+  "q": "have claude check our evals every monday and open a PR for whatever's breaking most",
+  "expect": [
+   "improving-livekit-agents"
   ]
  }
 ]

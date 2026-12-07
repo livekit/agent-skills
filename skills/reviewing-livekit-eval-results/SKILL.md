@@ -1,6 +1,6 @@
 ---
 name: reviewing-livekit-eval-results
-description: 'Reads LiveKit Evals results for a LiveKit agent''s production sessions and decides what to do about them: triages failing sessions, finds their cause in the agent code, checks that a fix worked after deploy, and audits which evals to fix or retire. Use when the user says "why are my evals failing", "which sessions are failing my evals", "why is the X eval failing so much this week", "our pass rate dropped", "what''s going wrong with my agent in prod", "did my fix work in production", or "review all my evals". To create or change an eval, or to find new labels in sessions labeled Other, use writing-livekit-evals. Not for logs, crashes, latency spikes or deploys, which go to operating-livekit-agents, or simulation results, which go to running-livekit-simulations.'
+description: 'Reads LiveKit Evals results for a LiveKit agent''s production sessions and decides what to do about them: triages failing sessions, finds their cause in the agent code, checks that a fix worked after deploy, and audits which evals to fix or retire. Use when the user says "why are my evals failing", "which sessions are failing my evals", "why is the X eval failing so much this week", "our pass rate dropped", "what''s going wrong with my agent in prod", "did my fix work in production", or "review all my evals". To create or change an eval, or to find new labels in sessions labeled Other, use writing-livekit-evals. To run triage and fixes automatically on a schedule, use improving-livekit-agents. Not for logs, crashes, latency spikes or deploys, which go to operating-livekit-agents, or simulation results, which go to running-livekit-simulations.'
 license: MIT
 metadata:
   author: livekit
@@ -156,6 +156,7 @@ ones that matter.
 ## Related skills
 
 - Creating or changing an eval, or labels: `writing-livekit-evals`
+- Running triage and fixes on a schedule: `improving-livekit-agents`
 - Fixing the agent: `building-livekit-agents`
 - Turning a failing session into a scenario: `writing-livekit-scenarios`
 - Re-running scenarios after a fix: `running-livekit-simulations`
