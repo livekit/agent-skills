@@ -130,3 +130,4 @@ here, which pins down the cause more precisely and catches it earlier.
 - Current API surface: `reading-livekit-docs`
 - Finding the bug first: `debugging-livekit-agents`
 - Simulations, including seeded state and session-scoped mocks: `writing-livekit-scenarios`, `running-livekit-simulations`
+- Judges that score production sessions: `writing-livekit-evals`

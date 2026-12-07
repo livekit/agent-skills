@@ -176,4 +176,6 @@ behavior:
 ## Related skills
 
 - Running them: `running-livekit-simulations`
+- Production evals once the agent is live: `writing-livekit-evals`
+- Failing production sessions to derive scenarios from: `reviewing-livekit-eval-results`
 - Schema and CLI facts: `reading-livekit-docs`
