@@ -303,5 +303,206 @@
  {
   "q": "deploy my flask api to fly.io and get the DATABASE_URL in as a secret",
   "expect": []
+ },
+ {
+  "q": "my llm judge in {tests} keeps failing on the greeting, is the intent too vague",
+  "expect": [
+   "testing-livekit-agents"
+  ]
+ },
+ {
+  "q": "the judges on our booking eval keep failing calls that sound fine to me",
+  "expect": [
+   "writing-livekit-evals"
+  ]
+ },
+ {
+  "q": "add a judge to the refund scenario that checks the agent never promises a refund",
+  "expect": [
+   "writing-livekit-scenarios"
+  ]
+ },
+ {
+  "q": "we launch friday, what should i check before real callers hit it",
+  "expect": [
+   "writing-livekit-scenarios"
+  ]
+ },
+ {
+  "q": "we've been live 2 weeks, what should we be monitoring in prod",
+  "expect": [
+   "writing-livekit-evals"
+  ]
+ },
+ {
+  "q": "what should i be measuring for my agent",
+  "expect": [
+   "writing-livekit-scenarios",
+   "writing-livekit-evals"
+  ]
+ },
+ {
+  "q": "write evals for my agent",
+  "expect": [
+   "writing-livekit-evals"
+  ]
+ },
+ {
+  "q": "set up evals for {agent} before we launch, no real calls yet",
+  "expect": [
+   "writing-livekit-evals",
+   "writing-livekit-scenarios"
+  ]
+ },
+ {
+  "q": "run my evals",
+  "expect": [
+   "running-livekit-simulations",
+   "reviewing-livekit-eval-results"
+  ]
+ },
+ {
+  "q": "rerun the evals after my prompt change",
+  "expect": [
+   "running-livekit-simulations",
+   "reviewing-livekit-eval-results"
+  ]
+ },
+ {
+  "q": "kick off evals on my agent b4 i deploy",
+  "expect": [
+   "running-livekit-simulations"
+  ]
+ },
+ {
+  "q": "agent keeps crashing mid-call since yesterdays deploy",
+  "expect": [
+   "operating-livekit-agents"
+  ]
+ },
+ {
+  "q": "why is the confirms-booking eval failing so much this week",
+  "expect": [
+   "reviewing-livekit-eval-results"
+  ]
+ },
+ {
+  "q": "i shipped the prompt fix tuesday, did it actually help in prod",
+  "expect": [
+   "reviewing-livekit-eval-results"
+  ]
+ },
+ {
+  "q": "did my fix pass the scenarios",
+  "expect": [
+   "running-livekit-simulations"
+  ]
+ },
+ {
+  "q": "set up braintrust evals for our openai support chatbot, its not livekit",
+  "expect": []
+ },
+ {
+  "q": "my langsmith judge keeps scoring 0.4 on everything, why",
+  "expect": []
+ },
+ {
+  "q": "write an eval harness for the rag pipeline in evals/ using pytest",
+  "expect": []
+ },
+ {
+  "q": "whats the difference between llm-as-judge and human eval, just curious",
+  "expect": []
+ },
+ {
+  "q": "add an eval that checks the agent always confirms the appointment time before booking",
+  "expect": [
+   "writing-livekit-evals"
+  ]
+ },
+ {
+  "q": "set up intents and outcomes for our support agent from the calls we've had so far",
+  "expect": [
+   "writing-livekit-evals"
+  ]
+ },
+ {
+  "q": "i renamed the lookup_order tool and changed the prompt in {agent}, do my evals still make sense",
+  "expect": [
+   "writing-livekit-evals"
+  ]
+ },
+ {
+  "q": "review all my evals and tell me which ones to clean up",
+  "expect": [
+   "reviewing-livekit-eval-results"
+  ]
+ },
+ {
+  "q": "review my sessions labeled Other, are there labels we're missing?",
+  "expect": [
+   "writing-livekit-evals"
+  ]
+ },
+ {
+  "q": "what are callers asking about that we don't have labels for?",
+  "expect": [
+   "writing-livekit-evals"
+  ]
+ },
+ {
+  "q": "are there new reasons people are calling the front desk agent?",
+  "expect": [
+   "writing-livekit-evals"
+  ]
+ },
+ {
+  "q": "a lot of sessions are landing in Other lately, can you look at them and suggest new intents",
+  "expect": [
+   "writing-livekit-evals"
+  ]
+ },
+ {
+  "q": "what are callers asking about that we don't have labels for yet? I want to understand if there's any new reasons people are calling in",
+  "expect": [
+   "writing-livekit-evals"
+  ]
+ },
+ {
+  "q": "What's causing my evals to fail",
+  "expect": [
+   "reviewing-livekit-eval-results"
+  ]
+ },
+ {
+  "q": "Where could my evals be improved",
+  "expect": [
+   "reviewing-livekit-eval-results",
+   "writing-livekit-evals"
+  ]
+ },
+ {
+  "q": "What are the biggest opportunities to improve my agent",
+  "expect": [
+   "reviewing-livekit-eval-results"
+  ]
+ },
+ {
+  "q": "what are the top failure patterns for {agent} this month",
+  "expect": [
+   "reviewing-livekit-eval-results"
+  ]
+ },
+ {
+  "q": "is the refund eval failing because the agent is wrong or because the eval is wrong?",
+  "expect": [
+   "reviewing-livekit-eval-results"
+  ]
+ },
+ {
+  "q": "p95 latency jumped after this morning's deploy, what happened",
+  "expect": [
+   "operating-livekit-agents"
+  ]
  }
 ]

@@ -52,8 +52,11 @@ def main() -> int:
         print(f"{status} {skill_md.parent.name:32} lines={len(text.splitlines()):4} desc={len(desc or ''):4}")
         for pr in probs: print(f"       - {pr}")
         failures += bool(probs)
-    dangling = sorted({r for r in re.findall(r"\b[a-z]+-livekit-[a-z]+\b", all_text + (ROOT/"README.md").read_text() + (ROOT/"AGENTS.md").read_text()) if r not in names})
+    dangling = sorted({r for r in re.findall(r"\b[a-z]+-livekit-[a-z]+(?:-[a-z]+)*\b", all_text + (ROOT/"README.md").read_text() + (ROOT/"AGENTS.md").read_text()) if r not in names})
     if dangling: print(f"FAIL dangling skill references: {dangling}"); failures += 1
+    # Beta-only links to internal docs must come out before skills ship publicly.
+    internal = sorted({str(p.relative_to(ROOT)) for p in (ROOT/"skills").rglob("*.md") if "notion.com" in p.read_text()})
+    if internal: print(f"WARN internal Notion links (remove before merging to main): {internal}")
     print("\nALL GOOD" if not failures else f"\n{failures} problem group(s)")
     return 1 if failures else 0
 

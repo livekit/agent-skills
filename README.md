@@ -12,7 +12,7 @@ turn-level tests, and runs simulations before a release.
 
 ## What you get
 
-Seven skills, one per job in the development loop. Each is small and hands off to the others by
+Nine skills, one per job in the development loop. Each is small and hands off to the others by
 name, so a task typically loads two or three of them instead of one large document.
 
 | Stage | Skill | What it does |
@@ -24,6 +24,8 @@ name, so a task typically loads two or three of them instead of one large docume
 | Simulate | **writing-livekit-scenarios** | Creates the scenarios a simulation runs (generate a baseline, refine it, cover the hard cases, organize into sets) and wires the agent to seed state from them and grade its final state. |
 | Ship | **running-livekit-simulations** | Runs simulations in text or audio mode, against a local or deployed agent, in CI before a release, and triages the failures. |
 | Operate | **operating-livekit-agents** | Deploys a version to LiveKit Cloud and rolls it back, and keeps a live agent healthy: the worker process model and prewarming, safe async in workers, provider timeouts, graceful shutdown, SDK upgrades, observability, and changing a codebase that's already in production. |
+| Improve | **writing-livekit-evals** | Writes LiveKit Evals that score production sessions: picks data checks or judge questions, targets the right sessions, checks the eval agrees with the team, keeps evals current as the agent changes, and sets up intent and outcome labels. |
+| Improve | **reviewing-livekit-eval-results** | Reads eval results: groups failing sessions by cause, links agent bugs to the code, checks a fix worked after deploy, and audits which evals to fix or retire. |
 
 You don't invoke skills by name. Your coding agent picks them up from what you say:
 
@@ -34,6 +36,8 @@ You don't invoke skills by name. Your coding agent picks them up from what you s
 - *"what should I test before we ship?"* · *"my simulations are flaky"* → writing scenarios
 - *"run the scenarios and tell me what failed"* · *"test barge-in in audio mode"* → running
 - *"deploy my agent"* · *"roll back to yesterday's version"* · *"first call after a restart is slow"* → operating
+- *"set up my first evals"* · *"add an eval that checks the agent confirms the time"* · *"set up intents and outcomes"* → writing evals
+- *"why is the booking eval failing so much this week?"* · *"did my fix work in production?"* → reviewing eval results
 
 ## Install
 
@@ -43,13 +47,13 @@ You don't invoke skills by name. Your coding agent picks them up from what you s
 lk skills install
 ```
 
-That installs all seven skills for the coding agents you pick, with the ones it detects
+That installs all nine skills for the coding agents you pick, with the ones it detects
 preselected, and adds the LiveKit Docs MCP server to each one that supports it. `lk skills update` pulls the latest; `lk skills --help` has
 the rest. `lk agent init` offers to do this for new agent projects.
 
 ### Claude Code
 
-Install the LiveKit plugin. It bundles all seven skills and the LiveKit Docs MCP server.
+Install the LiveKit plugin. It bundles all nine skills and the LiveKit Docs MCP server.
 
 Pick one: the plugin or `lk skills install`, not both. Claude Code doesn't deduplicate plugin
 skills against project skills, so with both installed every description loads twice and the copies
@@ -73,7 +77,7 @@ rather than `/building-livekit-agents`. You rarely need to: Claude picks them up
 npx skills add livekit/agent-skills
 ```
 
-That installs all seven for whichever coding agents you use.
+That installs all nine for whichever coding agents you use.
 
 You can also copy the folders you want from `skills/` into your agent's skills directory.
 
@@ -113,7 +117,7 @@ the right requests are in [AGENTS.md](AGENTS.md).
 
 ## Upgrading from the old skills
 
-`livekit-agents` and `livekit-simulations` were split into the seven skills above and removed. If
+`livekit-agents` and `livekit-simulations` were split into the skills above and removed. If
 your agent still has either installed, delete it and reinstall with one of the methods under
 [Install](#install).
 

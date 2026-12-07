@@ -152,6 +152,9 @@ you want enforced.
 
 Every production bug you fix should get a permanent scenario in the file.
 
+Once the agent is live, set up production evals with `writing-livekit-evals`. They score real
+sessions after the fact, and their failing sessions are where derived scenarios come from.
+
 ## Don't write bad tests
 
 The judge grades the agent against `agent_expectations`, so a careless expectation punishes correct
