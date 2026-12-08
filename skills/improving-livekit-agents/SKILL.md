@@ -23,10 +23,14 @@ production on its own.
    - You can create branches, open pull requests and comment on issues in the agent's repo.
    - Evals that cover the agent have results. Without them, start with `writing-livekit-evals`.
    - The LiveKit API MCP server is connected; `reviewing-livekit-eval-results` has the details.
+   - The repo holds the code that's deployed. A session's transcript records the instructions
+     the live agent ran with; compare them with the repo's. A fix to code that isn't deployed
+     can't ship as written, and checking it after deploy measures a different change.
    - The scenario file and the agent's tests pass on the current code. A red baseline hides the
-     loop's own regressions. Without scenarios, start with `writing-livekit-scenarios`. If the
-     simulation budget can't cover a run of the whole file, run the tests, and say in every
-     report that the scenario baseline is unverified.
+     loop's own regressions, and without a baseline a failure in the final run can't be told
+     apart from one that was always there. Without scenarios, start with
+     `writing-livekit-scenarios`. Only if the budget can't cover a run of the whole file, run the
+     tests instead, and say in every report that the scenario baseline is unverified.
    - These skills are installed where scheduled runs execute. A cloud runner usually sees only
      what's committed to the repo.
 2. **Agree on the settings with the user:**
@@ -40,7 +44,8 @@ production on its own.
      a self-hosted agent, ask.
    - **A branch prefix** that marks the loop's pull requests, such as `agent-improvement/`.
    - **A budget per run:** how many simulated conversations and fix attempts one loop run may
-     spend. Count conversations, not simulation runs: spend follows the turns simulated, so a run
+     spend. Count the scenarios in the file before agreeing on it: a run needs the whole file
+     twice, once as the baseline and once at the end, plus the new scenarios and their repeats. Count conversations, not simulation runs: spend follows the turns simulated, so a run
      of three scenarios costs about three single-scenario runs, and each repeat of a scenario
      costs another conversation. A run that never started, such as a local agent that timed out
      registering, costs nothing; check the project's run list.
@@ -80,6 +85,10 @@ production on its own.
      misjudging sessions, with a few real agent bugs inside it.
    - Patterns that blame the eval go in the report for `writing-livekit-evals`. A run that edits
      the eval grading it can pass by moving the bar.
+   - Before deciding nothing qualifies, look past the named patterns. Many failures can sit
+     outside every pattern, and the largest patterns are often an eval misjudging. Read the
+     failure reasons one eval at a time, including failures with no pattern; a search for the
+     behavior you suspect narrows them fast.
    - If nothing qualifies, report that and stop.
 3. **Reproduce it.** Derive a scenario from a failing session with `writing-livekit-scenarios` and
    run it with `running-livekit-simulations`. If it doesn't fail the same way, report and stop. A
@@ -105,7 +114,10 @@ production on its own.
      (`testing-livekit-agents`) pass. Iterate on the new scenarios, then run the whole file once
      at the end, since simulations spend cloud resources.
    - **The transcripts back up the verdicts.** Read the transcript of every new scenario. A judge
-     can pass a run in which the fix caused a new problem, and nobody else will notice.
+     can pass a run in which the fix caused a new problem, and nobody else will notice. A judge
+     can also fail a run that went right. Read the transcript behind any failure before acting on
+     it, including one in the whole-file run. If the transcript contradicts the verdict, repeat
+     that scenario rather than changing the agent, and say so in the pull request.
 
    Keep the new scenarios in the file.
 6. **Open one pull request for the pattern,** so a revert undoes one thing and the check after
