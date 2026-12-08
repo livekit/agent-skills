@@ -39,10 +39,11 @@ production on its own.
    - **How to tell a fix is live.** For an agent on LiveKit Cloud, its deploy history shows it. For
      a self-hosted agent, ask.
    - **A branch prefix** that marks the loop's pull requests, such as `agent-improvement/`.
-   - **A budget per run:** how many simulation runs and fix attempts one loop run may spend.
-     Scenarios in one file run together, so put the scenarios you're iterating on in one file to
-     stretch the budget. A run that never started, such as a local agent that timed out
-     registering, doesn't count; check the project's run list.
+   - **A budget per run:** how many simulated conversations and fix attempts one loop run may
+     spend. Count conversations, not simulation runs: spend follows the turns simulated, so a run
+     of three scenarios costs about three single-scenario runs, and each repeat of a scenario
+     costs another conversation. A run that never started, such as a local agent that timed out
+     registering, costs nothing; check the project's run list.
    - **Who signs in again.** Scheduled runs use the user's LiveKit sign-in, which expires.
 3. **Enforce the hard limits outside the prompt.** Protect the default branch so the loop's access
    can't merge, and don't give scheduled runs deploy credentials. A rule in a prompt can be argued
@@ -96,7 +97,8 @@ production on its own.
 5. **Prove it.** One passing scenario isn't proof. It shows the failure went away once, not that it
    stays away or that nothing else broke. Open a pull request only when all of these hold:
    - **The reproduction scenario passes** after failing before the fix. Where the CLI can run a
-     scenario several times in one run, do that for the new scenarios: one pass can be luck.
+     scenario several times in one run, do that for the new scenarios once the fix looks right:
+     one pass can be luck. Each repeat is billed, so don't repeat while still iterating.
    - **The opposite case passes.** Add a scenario for the behavior the fix might now block. A fix
      that makes the agent ask before acting needs a caller who says yes and one who says no.
    - **Nothing else broke.** The whole scenario file and the agent's tests
