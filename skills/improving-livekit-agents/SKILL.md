@@ -24,7 +24,9 @@ production on its own.
    - Evals that cover the agent have results. Without them, start with `writing-livekit-evals`.
    - The LiveKit API MCP server is connected; `reviewing-livekit-eval-results` has the details.
    - The scenario file and the agent's tests pass on the current code. A red baseline hides the
-     loop's own regressions. Without scenarios, start with `writing-livekit-scenarios`.
+     loop's own regressions. Without scenarios, start with `writing-livekit-scenarios`. If the
+     simulation limit doesn't cover a run of the whole file, run the tests, and say in every
+     report that the scenario baseline is unverified.
    - These skills are installed where scheduled runs execute. A cloud runner usually sees only
      what's committed to the repo.
 2. **Agree on the settings with the user:**
@@ -37,7 +39,10 @@ production on its own.
    - **How to tell a fix is live.** For an agent on LiveKit Cloud, its deploy history shows it. For
      a self-hosted agent, ask.
    - **A branch prefix** that marks the loop's pull requests, such as `agent-improvement/`, and
-     limits on simulation runs and fix attempts per loop run.
+     limits on simulation runs and fix attempts per loop run. Scenarios in one file run together
+     in one simulation run, so a limit on runs goes further when related scenarios share a file.
+     A run that never started, such as a local agent that timed out registering, doesn't count:
+     check the project's run list before counting it.
    - **Who signs in again.** Scheduled runs use the user's LiveKit sign-in, which expires.
 3. **Enforce the hard limits outside the prompt.** Protect the default branch so the loop's access
    can't merge, and don't give scheduled runs deploy credentials. A rule in a prompt can be argued
@@ -69,7 +74,9 @@ production on its own.
      merge. Report it as worked, didn't work, or too early to tell. A pattern that didn't shrink
      can be picked again, starting from what the last attempt learned.
 2. **Pick one pattern** with `reviewing-livekit-eval-results`. It blames the agent, you confirmed it
-   in two or three sessions, and it's frequent or harmful enough to be worth a pull request.
+   in two or three sessions, and it's frequent or harmful enough to be worth a pull request. Judge
+   "frequent" by the failures you attributed to the agent, not the pattern's count: a pattern can
+   be mostly an eval judging sessions it shouldn't, with a few real agent bugs inside it.
    Patterns that blame the eval go in the report for `writing-livekit-evals`: a run that edits the
    eval grading it can pass by moving the bar. If nothing qualifies, report that and stop.
 3. **Reproduce it.** Derive a scenario from a failing session with `writing-livekit-scenarios` and
@@ -78,16 +85,26 @@ production on its own.
 4. **Fix the cause** with `building-livekit-agents`. Prefer code: a missing tool, a tool that
    errors, a tool description that never says when to use it, a handoff. Change the prompt only
    when the failure is about what the agent says, and rewrite what's there instead of appending
-   "if X, don't Y"; a rule added every run bloats the prompt and slows every turn. If the fix needs
+   "if X, don't Y"; a rule added every run bloats the prompt and slows every turn. When the prompt
+   already has the rule and the model breaks it, enforce it in code, and decide from state the
+   code can check. A tool result that tells the model "skip this if X already happened" leaves
+   the model to decide X, and it often decides wrong. If the fix needs
    something you can't reach, such as new credentials, another system or a product decision,
    report what's needed and stop.
 5. **Prove it.** The new scenario passes, and the whole scenario file and the agent's tests
    (`testing-livekit-agents`) still pass. Iterate on the one scenario and run the whole file once
    at the end, since simulations spend cloud resources. Keep the new scenario in the file.
+   - **Read each transcript, not just the verdict.** A judge can pass a run that shows the fix
+     causing a new problem, and an unattended run has nobody else to notice.
+   - **Add a scenario for the opposite case.** A fix that stops the agent from doing something
+     too early can stop it doing it when it should. If the fix makes the agent ask before
+     acting, test a caller who answers no as well as one who answers yes.
 6. **Open one pull request for the pattern,** so a revert undoes one thing and the check after
    deploy measures one change. Include the pattern with its count and example session ids, the
    cause and the change, the scenario's result before and after, and what the next run will check
-   once it's deployed.
+   once it's deployed. Leave out what callers said, in the pull request and in the scenario: a
+   repo, especially a public one, is the wrong place for customers' words. Describe the failure
+   in your own words, and give the scenario an invented caller.
 7. **Report when there's news:** a new pull request, a verdict on an earlier fix, an eval problem,
    a failed attempt the next run should know about, or anything blocking. Put a missing tool, an
    expired sign-in or a red baseline first: a blocked loop that stays silent looks like a healthy
