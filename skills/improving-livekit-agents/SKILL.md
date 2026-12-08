@@ -25,7 +25,8 @@ production on its own.
    - The LiveKit API MCP server is connected; `reviewing-livekit-eval-results` has the details.
    - The repo holds the code that's deployed. A session's transcript records the instructions
      the live agent ran with; compare them with the repo's. A fix to code that isn't deployed
-     can't ship as written, and checking it after deploy measures a different change.
+     can't ship as written, and checking it after deploy measures a different change. Note which
+     of the project's agents the repo holds; a project can have many.
    - The scenario file and the agent's tests pass on the current code. A red baseline hides the
      loop's own regressions, and without a baseline a failure in the final run can't be told
      apart from one that was always there. Without scenarios, start with
@@ -86,13 +87,14 @@ production on its own.
      `reviewing-livekit-eval-results`. Report each as worked, didn't work, or too early to tell. A
      pattern that didn't shrink can be picked again, starting from what the last attempt learned.
 2. **Sort the patterns** with `reviewing-livekit-eval-results`, confirming each one's cause in two
-   or three sessions. Sort the patterns with no cause too, before ranking anything: an unattended
-   run is tempted to skip them, and the top agent bug can sit inside one. Eval problems that hold
-   up get a correction in step 9. Performance problems go in the report for
-   `operating-livekit-agents` instead of being fixed here.
-3. **Choose this run's fixes.** Rank the agent's failures you confirmed in two or three sessions,
-   keeping those frequent or harmful enough to be worth a pull request, and take them in order up
-   to the agreed number of pull requests.
+   or three sessions. First narrow them to the agents whose code is in this repo: a project-wide
+   pattern can come mostly from an agent the loop can't change. Sort the patterns with no cause
+   too, before ranking anything: an unattended run is tempted to skip them, and the top agent bug
+   can sit inside one. Eval problems that hold up get a correction in step 9. Gate patterns and
+   performance problems go in the report instead of being fixed here.
+3. **Choose this run's fixes.** Rank the agent's failures you confirmed, on the recent window
+   that skill describes, keeping those frequent or harmful enough to be worth a pull request. Take
+   them in order up to the agreed number of pull requests.
    - **Group patterns that share a cause.** If the sessions you read show two or more patterns
      failing for the same reason, and one change fixes them all, make them one fix. Two evals
      often catch the same bug. A shared file or prompt section isn't enough: two causes in one
@@ -103,7 +105,10 @@ production on its own.
      checked apart after deploy.
    - **Look past the named patterns before deciding nothing qualifies.** Many failures can sit
      outside every pattern. Read the failure reasons one eval at a time, including failures with no
-     pattern; a search for the behavior you suspect narrows them fast.
+     pattern; a search for the behavior you suspect narrows them fast. A search narrows which
+     failures come back but doesn't count them, so size what it finds with the fail rate of the
+     criterion it fails, such as 23 of 229 sessions. That's an upper bound when the criterion also
+     catches other problems.
 
    Steps 4 to 8 run once per fix, in rank order. When one of them says to drop a fix, note why for
    the report and go on to the next. If the budget runs out, the report lists the confirmed
@@ -149,7 +154,7 @@ production on its own.
    following "Eval drafts" below.
    - Add the criterion to an existing eval when that eval already runs on the sessions where the
      failure happens. Draft a new eval when none does (a different intent or other filters), or
-     when the agent is close to its cap on live criteria.
+     when that eval is checking another loop fix (see "Eval drafts").
    - Ask the reviewer to promote the draft before deploying the fix. A promoted version scores
      only sessions that end after promotion, so without that window the next run has no "before"
      and can't tell whether the fix worked.
@@ -169,7 +174,7 @@ production on its own.
    failures trace to the eval, and these drafts are the run's most useful output.
 10. **Report when there's news:** a new pull request with its pattern IDs, a verdict on an earlier
     fix, an eval draft, a fix that was dropped or held back, confirmed patterns the budget didn't
-    reach, or anything blocking.
+    reach, patterns sorted out in step 2 (gates, performance), or anything blocking.
     - Put a missing tool, an expired sign-in or a red baseline first: a blocked loop that stays
       silent looks like a healthy agent.
     - When eval drafts outnumber pull requests, list them next, since they're the run's main
@@ -188,10 +193,13 @@ so saving one is safe where changing a live eval isn't. Every draft follows thes
 - **Don't save over someone else's draft.** An eval has one draft, and saving replaces all of it.
   If the eval has a draft the loop didn't make, a person may still be working on it: leave it, and
   put the change in the report instead. A draft the loop made can take more changes.
-- **Don't change a criterion a loop fix is checked with.** Checking a fix needs the same version
-  on both sides of the deploy, so a correction to that criterion waits until the check is done.
-  This covers open and undeployed loop pull requests, including this run's. Put the correction in
-  the report instead.
+- **Don't change an eval a loop fix is checked with** until that check is done. Promoting any
+  change, to any criterion, makes a new eval version, and checking a fix needs the same version on
+  both sides of the deploy. This covers open and undeployed loop pull requests, including this
+  run's. Put the change in the report instead. One exception: if this run opens several pull
+  requests and drafts a criterion for more than one of them, those criteria can go into the same
+  eval draft. A person promotes that draft once, before any of those pull requests deploy, so all
+  of them are checked against the same version.
 - **Say what you expect.** Drafts can't run on past sessions, so for each one say how you expect
   the judges to answer on two or three of the sessions involved. That's what the reviewer checks
   before promoting.

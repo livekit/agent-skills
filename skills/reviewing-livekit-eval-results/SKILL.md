@@ -75,13 +75,26 @@ Explain why sessions are failing, point at the fix in the agent, and confirm it 
      failures per pattern. The counts stay complete.
    - Patterns are rebuilt once a day, not as sessions end, so the newest failures may not be in
      one yet.
+   - Rank on a recent window, such as the last week, and compare it with the previous one. A
+     pattern that fell sharply may already be fixed. Read samples from the window that holds most
+     of its failures.
    - A failure unlike any other stays outside every pattern. For an eval with few failures, read
      those too.
    - If patterns aren't available, group the failure reasons yourself.
+   - A gate's "no" isn't a failure. A parent with zero points (a gate) that answers no only means
+     its follow-ups don't apply, but where that "no" gets a failure reason, it can land in a
+     pattern that reads like an agent bug. Check whether a pattern's failing criterion is a
+     zero-point parent before ranking or reading it; skip the pattern and mention it in the report.
    - A pattern with no cause can't be ranked yet. A pattern's cause is what most of its failures
      blame, so a tie leaves it with none, and ties can hold a large share of all failures. Read two
      or three failures from each one before ranking, and count the ones the agent caused. Skip this
      and the top agent bug can sit unread inside a tie.
+     - Start from the failure reasons and the session's eval results. A reason such as "the caller
+       never spoke", "no tool failed" or "the agent did what its instructions say" often shows
+       which side caused the failure without a transcript.
+     - Open a transcript only when the reason doesn't settle it, and read the messages and tool
+       calls. Where the read can leave out the system prompt, do: every transcript repeats it, and
+       the agent's instructions only need reading once.
    - A reason can contradict its verdict ("the agent never claimed that", on a fail) or be empty;
      that points at the question's wording, not the agent.
    - A Pass/Fail question passes on the judges' average confidence, not a majority. Choices need
@@ -120,7 +133,7 @@ Explain why sessions are failing, point at the fix in the agent, and confirm it 
      fails the same way. A fix you never saw fail is a guess.
    - Fix with `building-livekit-agents`.
    - Re-run the whole scenario file, not just the one scenario, with `running-livekit-simulations`.
-   - Deploy, then check the pass rate on new sessions.
+   - Deploy, then check it with "Checking a fix" below.
    - If a failure repeats the same way every time, it's a turn-level bug. Pin it with
      `testing-livekit-agents`.
 
