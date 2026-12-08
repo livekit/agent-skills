@@ -78,6 +78,10 @@ Explain why sessions are failing, point at the fix in the agent, and confirm it 
    - A failure unlike any other stays outside every pattern. For an eval with few failures, read
      those too.
    - If patterns aren't available, group the failure reasons yourself.
+   - A pattern with no cause can't be ranked yet. A pattern's cause is what most of its failures
+     blame, so a tie leaves it with none, and ties can hold a large share of all failures. Read two
+     or three failures from each one before ranking, and count the ones the agent caused. Skip this
+     and the top agent bug can sit unread inside a tie.
    - A reason can contradict its verdict ("the agent never claimed that", on a fail) or be empty;
      that points at the question's wording, not the agent.
    - A Pass/Fail question passes on the judges' average confidence, not a majority. Choices need
@@ -88,8 +92,9 @@ Explain why sessions are failing, point at the fix in the agent, and confirm it 
    whose description never says when to use it, or a tool error the agent talked around. Check how
    the session closed: the agent ended it, the caller left, or a silence timeout.
 5. **Confirm each pattern's cause in the sessions you read.** A pattern's cause is what most of
-   its failures blame, so a pattern can be mixed, and one with no cause needs sorting by hand. Its
-   shape is a second signal:
+   its failures blame, so a pattern can be mixed: count only the failures you traced to the agent.
+   A large pattern can be mostly an eval misjudging sessions, with a few real agent bugs inside it.
+   Its shape is a second signal:
    - Spread across many criteria: a broad agent problem, such as ignoring tool results.
    - Concentrated in one criterion: check that criterion before changing the agent.
    - Describes correct behavior ("agent correctly refused access"): the criterion is wrong.
@@ -103,6 +108,8 @@ Explain why sessions are failing, point at the fix in the agent, and confirm it 
      The exception is Undecided: read each judge's answer on the split criterion. The split
      usually traces to overlapping choices, timing wording that clashes with when tools run, or
      an undefined term. Hand the rewording to `writing-livekit-evals`.
+   - **Performance.** A data check on latency or usage failing measures how the agent runs, not
+     what it does. Hand it to `operating-livekit-agents`.
 6. **Link each agent bug to its likely cause in the code,** if the repo is available: the prompt
    section, tool or handoff. This is what triage adds beyond the dashboard.
 7. **Report before changing anything.** Give the ranked patterns with counts and sample sizes,
@@ -123,12 +130,19 @@ Explain why sessions are failing, point at the fix in the agent, and confirm it 
 
 - **Use the same eval version on both sides.** Otherwise you're measuring two changes at once.
 - **Split at the deploy time,** not the commit or merge time.
+- **Compare rates, not counts.** Use the failure rate per scored session on each side. A change in
+  traffic moves counts.
 - **Wait for enough new sessions.** A handful can swing either way. Say how many there are and how
   sure that makes you.
 - **Check the traffic mix.** If intents shifted a lot between windows, compare per intent.
-- **Watch the pattern the fix targeted.** Patterns keep their identity over time, so it should
-  shrink or stop getting failures. Patterns lag new sessions, so use pass rates right after the
-  deploy. A pattern that remains usually means the fix addressed one cause of several.
+- **Watch the pattern the fix targeted.** Patterns keep their identity over time, so find it by
+  its ID, not its name: it should shrink or stop getting failures. Patterns lag new sessions, so
+  use pass rates right after the deploy. A pattern that remains usually means the fix addressed one
+  cause of several.
+- **A fix that came with a new criterion:** judge it by that criterion's own pass rate. Promoting
+  the criterion made a new eval version, so the eval's overall score moved for a second reason.
+- **A fix aimed at several patterns:** check each one on its own. If some shrink and others don't,
+  they didn't share a cause after all; treat the ones that remain as separate patterns.
 
 ## Auditing evals
 

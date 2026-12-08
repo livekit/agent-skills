@@ -150,6 +150,11 @@ scenario from a recorded session (check `lk agent simulate --help`). A derived s
 one call, so widen it to the class of calls it represents and sharpen its expectation into the rule
 you want enforced.
 
+Write that expectation from the eval question that failed or the agent's instructions, not from the
+session's wording. In a test on demo agents, over half of the failed simulations failed on
+expectations the agent's instructions never asked for. A scenario like that fails for the wrong
+reason, so "failed before the fix, passes after" proves nothing.
+
 Every production bug you fix should get a permanent scenario in the file.
 
 Once the agent is live, set up production evals with `writing-livekit-evals`. They score real
