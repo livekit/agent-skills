@@ -49,7 +49,7 @@ land on exactly one skill, and that skill's body should cover everything needed 
 | operating-livekit-agents | Deploying to LiveKit Cloud and running in production: worker model, prewarm, shutdown, upgrades, observability | debugging (reproduce), testing (pin), running (verify a deployed agent) |
 | writing-livekit-evals | Writing and changing LiveKit Evals and intent/outcome labels for production sessions | scenarios (testing before launch), reviewing (the agent is wrong, not the eval) |
 | reviewing-livekit-eval-results | Triaging eval failures, checking a fix in production, auditing evals | writing-evals (fix the eval), building (fix the agent), scenarios (reproduce a failure) |
-| improving-livekit-agents | The automated improvement loop: analyze, fix, simulate, open a PR, on a schedule | every step goes to its own skill: reviewing, scenarios, running, building, testing |
+| improving-livekit-agents | The automated improvement loop: analyze, fix, simulate, open a PR, on a schedule | every step goes to its own skill: reviewing, scenarios, running, building, testing, writing-evals (drafts only) |
 
 A bare "test my agent" goes to **debugging**. That's the cheap, local path; running simulations
 spends cloud resources.

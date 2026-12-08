@@ -73,7 +73,7 @@ Explain why sessions are failing, point at the fix in the agent, and confirm it 
    cheaper than reading transcripts to find the groups yourself.
    - Narrow the read to the eval, agent or label in question, and ask for only a few sample
      failures per pattern. The counts stay complete.
-   - Patterns are rebuilt periodically, not as sessions end, so the newest failures may not be in
+   - Patterns are rebuilt once a day, not as sessions end, so the newest failures may not be in
      one yet.
    - A failure unlike any other stays outside every pattern. For an eval with few failures, read
      those too.
