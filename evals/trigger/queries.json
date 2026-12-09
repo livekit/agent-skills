@@ -549,5 +549,45 @@
   "expect": [
    "improving-livekit-agents"
   ]
+ },
+ {
+  "q": "{agent} keeps telling people they'll get their money back. can i cut it off mid sentence when it does that?",
+  "expect": [
+   "building-livekit-agents"
+  ]
+ },
+ {
+  "q": "update {agent} so a caller who asks for a real person gets transferred right away, without waiting on the llm",
+  "expect": [
+   "building-livekit-agents"
+  ]
+ },
+ {
+  "q": "our abuse check blocks way too many normal calls. how do i pick the cutoff for the decision score?",
+  "expect": [
+   "building-livekit-agents"
+  ]
+ },
+ {
+  "q": "which decision models can i use through livekit inference?",
+  "expect": [
+   "reading-livekit-docs"
+  ]
+ },
+ {
+  "q": "write {test_runner} tests that check my guardrail blocks abusive callers but lets an annoyed caller through",
+  "expect": [
+   "testing-livekit-agents"
+  ]
+ },
+ {
+  "q": "add an eval that flags production calls where the agent promised a refund it isn't allowed to give",
+  "expect": [
+   "writing-livekit-evals"
+  ]
+ },
+ {
+  "q": "add a guardrail to our fastapi chatbot so the openai assistant never gives medical advice",
+  "expect": []
  }
 ]
