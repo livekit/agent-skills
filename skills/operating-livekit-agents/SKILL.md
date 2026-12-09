@@ -204,4 +204,6 @@ database — and exercise the real module logic.
 - Reproducing a bad conversation locally: `debugging-livekit-agents`
 - Pinning a production bug as a test: `testing-livekit-agents`
 - End-to-end checks against a deployed agent: `running-livekit-simulations`
+- Scoring the quality of production sessions: `writing-livekit-evals`
+- Why production sessions fail their evals, and whether a fix worked: `reviewing-livekit-eval-results`
 - Deployment and observability docs, changelogs: `reading-livekit-docs`

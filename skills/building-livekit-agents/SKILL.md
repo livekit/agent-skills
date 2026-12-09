@@ -218,3 +218,7 @@ production, and move on.
 - Whole-conversation testing: `writing-livekit-scenarios`, `running-livekit-simulations`
 - State, approvals, commits, delivery, closing: `references/state-and-effects.md`
 - Deploying it and keeping it healthy in production: `operating-livekit-agents`
+- After a prompt, tool or model change to a live agent, checking its production evals still fit:
+  `writing-livekit-evals`
+- Finding agent bugs from failing production evals: `reviewing-livekit-eval-results`
+- Improving a live agent from its evals on a schedule: `improving-livekit-agents`

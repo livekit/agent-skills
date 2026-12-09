@@ -21,7 +21,11 @@ agent-skills/
 │   ├── writing-livekit-scenarios/
 │   │   └── references/             # scenario craft, risk coverage, connecting the agent
 │   ├── running-livekit-simulations/
-│   └── operating-livekit-agents/
+│   ├── operating-livekit-agents/
+│   ├── writing-livekit-evals/
+│   │   └── references/             # first evals, intents and outcomes
+│   ├── reviewing-livekit-eval-results/
+│   └── improving-livekit-agents/
 └── evals/                          # tooling for checking the skills — never under skills/
     ├── validate.py                 # structural checks on every SKILL.md
     ├── trigger/                    # does the right skill fire for a request?
@@ -43,9 +47,20 @@ land on exactly one skill, and that skill's body should cover everything needed 
 | writing-livekit-scenarios | Authoring scenarios, and the agent-side code that consumes them | running |
 | running-livekit-simulations | Running simulations, CI, triage | writing (bad scenario), testing (repeat failure) |
 | operating-livekit-agents | Deploying to LiveKit Cloud and running in production: worker model, prewarm, shutdown, upgrades, observability | debugging (reproduce), testing (pin), running (verify a deployed agent) |
+| writing-livekit-evals | Writing and changing LiveKit Evals and intent/outcome labels for production sessions | scenarios (testing before launch), reviewing (the agent is wrong, not the eval) |
+| reviewing-livekit-eval-results | Triaging eval failures, checking a fix in production, auditing evals | writing-evals (fix the eval), building (fix the agent), scenarios (reproduce a failure) |
+| improving-livekit-agents | The automated improvement loop: analyze, fix, simulate, open a PR, on a schedule | every step goes to its own skill: reviewing, scenarios, running, building, testing, writing-evals (drafts only) |
 
 A bare "test my agent" goes to **debugging**. That's the cheap, local path; running simulations
 spends cloud resources.
+
+Judges come up in three skills, routed by where the judge runs: a pytest or Vitest file goes to
+**testing**, a scenario goes to **writing-livekit-scenarios**, and production sessions go to
+**writing-livekit-evals**. Evals aren't testing: "what should I test before launch" goes to
+scenarios, while "what should we monitor in production" goes to writing-livekit-evals, even before
+the first call comes in. Evals can't be triggered on demand, so "run my
+evals" may land on simulations or reviewing. Explaining failures, or a one-off fix, goes to reviewing;
+the same work on a schedule, with no one watching, goes to **improving**.
 
 ## Authoring rules
 
