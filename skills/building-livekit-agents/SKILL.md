@@ -1,6 +1,6 @@
 ---
 name: building-livekit-agents
-description: 'Builds voice and chat AI agents with LiveKit Agents and LiveKit Cloud. Use when the user asks to "build a voice agent", "create a LiveKit agent", "add voice AI to my app", "build a phone agent", "let people call my agent", "implement handoffs", "structure an agent workflow", "my agent is slow / too chatty", "it says it booked but nothing was saved", "make it confirm before committing", "it keeps re-asking things the caller already said", or is writing code against the LiveKit Agents SDK. Covers architecture: designing for latency, keeping context small, splitting a monolithic agent into handoffs and tasks, and designing for voice. Also covers keeping the model in charge of meaning while code owns state, approvals, and effects. For API specifics use reading-livekit-docs. To check behavior use debugging-livekit-agents and testing-livekit-agents.'
+description: 'Builds voice and chat AI agents with LiveKit Agents and LiveKit Cloud. Use when the user asks to "build a voice agent", "create a LiveKit agent", "add voice AI to my app", "build a phone agent", "let people call my agent", "implement handoffs", "structure an agent workflow", "my agent is slow / too chatty", "it says it booked but nothing was saved", "make it confirm before committing", "it keeps re-asking things the caller already said", "add a guardrail", "block what it must never say", "use a decision model", or is writing code against the LiveKit Agents SDK. Covers architecture: designing for latency, keeping context small, splitting a monolithic agent into handoffs and tasks, and designing for voice. Also covers keeping the model in charge of meaning while code owns state, approvals, and effects, and decision models for guardrails, routing, and scoring. For API specifics use reading-livekit-docs. To check behavior use debugging-livekit-agents and testing-livekit-agents.'
 license: MIT
 metadata:
   author: livekit
@@ -147,7 +147,7 @@ the demo and fail in production" have that line blurred somewhere.
   Tuesday" — the runtime model interprets those. A regex, a keyword list, or a phrase whitelist
   will be wrong in ways you never test, and adding one as a "conservative" second gate has the same
   defect. Validate *structure* in code (typed dates, enums, required fields); leave *meaning* to
-  the model.
+  the model. When code itself needs the answer, ask a decision model (see "Decision models" below).
 - **A tool call is the model's interpretation, not proof it was right.** Keep message provenance,
   version checks, ordering, and business rules in code, where they can be checked.
 - **Tools return facts, not sentences.** Compact data, outcomes, and actionable errors; the model
@@ -156,6 +156,22 @@ the demo and fail in production" have that line blurred somewhere.
   missing or ambiguous, and never demand ritual wording ("say yes to confirm") after a clear answer.
 - **One authoritative state object per session**, and keep model-supplied facts separate from
   trusted identity, the clock, ids, and receipts.
+
+## Decision models: questions you can define in advance
+
+Some answers about meaning belong to your code: whether to stop a reply, hand off to a person, or
+label the call. For those, use a decision model instead of a regex or another instruction in the
+LLM's prompt. It answers named questions with a probability, an option, or a score. It writes no
+text, and it runs outside the LLM, so the agent's context and tools don't grow. Your code owns the
+threshold and the action.
+
+A decision model doesn't write tool arguments, reply to tool results, or reason without a fixed
+set of answers; keep that work with the LLM. It also adds cost and latency to the turn, so skip it
+for a question the LLM already gets right in its reply.
+
+Read `references/decision-models.md` before you add a guardrail, a routing check, or a scoring
+decision. It covers which pattern fits each use, how to pick a threshold from labeled calls instead
+of guessing one, and what a failed check should do.
 
 ## Make every change mean exactly one thing
 
@@ -217,6 +233,7 @@ production, and move on.
 - Turn-level tests: `testing-livekit-agents`
 - Whole-conversation testing: `writing-livekit-scenarios`, `running-livekit-simulations`
 - State, approvals, commits, delivery, closing: `references/state-and-effects.md`
+- Guardrails, routing, and scoring with a decision model: `references/decision-models.md`
 - Deploying it and keeping it healthy in production: `operating-livekit-agents`
 - After a prompt, tool or model change to a live agent, checking its production evals still fit:
   `writing-livekit-evals`
