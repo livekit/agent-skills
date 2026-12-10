@@ -47,8 +47,7 @@ Before the first real traffic, check that the project records sessions (see
 afterward. If the agent is meant to take phone calls and no number routes to it yet, offer to set
 one up (the reach step in `building-livekit-agents`); buying a number costs money, so ask first.
 If the agent has no evals yet, offer to set them up with `writing-livekit-evals` as part of the
-first deploy. An eval scores only sessions that end after it goes live and never goes back to
-earlier ones, so every session before then is lost to scoring.
+deploy. An eval scores only sessions that end after the eval goes live. 
 
 ## The worker process model
 
