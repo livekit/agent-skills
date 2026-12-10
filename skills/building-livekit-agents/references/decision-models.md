@@ -29,14 +29,17 @@ model produces its own audio. Check the docs for what applies before you choose 
 
 - **Gate the user's turn.** Before the agent replies, check the turn against a rule: abuse, a topic
   the agent must not discuss, a request for professional advice. Stop the reply, speak a fixed
-  message, or steer the LLM with extra instructions for that turn only. The check can run while the
-  user speaks, so it usually adds little delay, but the reply waits for it. Give it a timeout.
+  message, or steer the LLM with extra instructions for that turn only. The turn ends after a fixed
+  message, so it states a fact and promises no action, such as a transfer or a lookup. To act, run
+  the tool from the answer, as in the routing pattern below. The check can run while the user
+  speaks, so it usually adds little delay, but the reply waits for it. Give it a timeout.
 - **Check the agent's reply before it's spoken.** Check each sentence that the LLM generates against
-  a rule, such as a promise the business can't keep. A failed sentence stops the reply there. The
-  first sentence waits for its check, so this adds delay before the agent starts to speak. The check
-  stops speech, not effects. Text that your code speaks directly isn't checked, and a tool that the
-  LLM called before the blocked sentence still runs. So keep the real enforcement in code, too: a
-  refund tool checks that the refund is allowed, whatever the agent said.
+  a rule, such as a promise the business can't keep. A failed sentence stops the reply there, and
+  its replacement message follows the same rule. The first sentence waits for its check, so this
+  adds delay before the agent starts to speak. The check stops speech, not effects. Text that your
+  code speaks directly isn't checked, and a tool that the LLM called before the blocked sentence
+  still runs. So keep the real enforcement in code, too: a refund tool checks that the refund is
+  allowed, whatever the agent said.
 - **Route without an LLM step.** When the caller asks for a person or a specialist, run the handoff
   or the transfer tool directly from the answer. Your code can pass the arguments it owns, such as
   a configured transfer number. The tool must exist on whichever agent is active when the check
