@@ -25,7 +25,7 @@ The LiveKit API MCP server is its own listing. Submit it first as an **MCP conne
 3. **Data handling:**
    - Reads personal data: yes. On the user's request, the plugin reads session data from the user's own LiveKit Cloud projects, such as transcripts and logs, through the LiveKit API MCP server or the LiveKit CLI. That data can contain personal information about the people who talked to their agent.
    - Stores personal data: no.
-   - Sends data to services other than its declared connectors: no. The declared connectors are the LiveKit API MCP server (`https://api.livekit.cloud/mcp`) and the LiveKit Docs MCP server. The CLI talks only to the user's own LiveKit Cloud project. If the form has a text box, add: some CLI commands upload the user's agent source code to LiveKit Cloud after the user confirms, to deploy the agent or to generate simulation scenarios from it.
+   - Sends data to services other than its declared connectors: no. The declared connector is the LiveKit API MCP server (`https://api.livekit.cloud/mcp`). It also serves the docs tools, and forwards those calls to the LiveKit Docs MCP server. The CLI talks only to the user's own LiveKit Cloud project. If the form has a text box, add: some CLI commands upload the user's agent source code to LiveKit Cloud after the user confirms, to deploy the agent or to generate simulation scenarios from it.
    - Authentication: OAuth 2.1. The user signs in to LiveKit and approves the app. Workspace admins can turn MCP off or allow only some apps.
    - Retention: none. The plugin stores nothing.
    - Intended for people under 18: no.
@@ -46,7 +46,7 @@ Who can submit:
 - An organization Owner on the OpenAI platform, or a member an Owner grants **Apps Management Write** through organization roles.
 - The organization must finish business verification in organization settings first, so the listing shows LiveKit as the developer.
 
-The plugin holds the skills and one MCP server, the LiveKit API at `https://api.livekit.cloud/mcp`. OpenAI allows one MCP server per plugin, so the Docs MCP server is Claude-only; the skills reach current docs through `lk docs`. An MCP server can't be added to a plugin that was first submitted as skills-only, so the first upload must include it.
+The plugin holds the skills and one MCP server, the LiveKit API at `https://api.livekit.cloud/mcp`. OpenAI allows one MCP server per plugin. The LiveKit API MCP server also serves the docs tools, so the plugin needs no Docs MCP server here or in Claude. An MCP server can't be added to a plugin that was first submitted as skills-only, so the first upload must include it.
 
 Before you start:
 
