@@ -46,6 +46,8 @@ Before the first real traffic, check that the project records sessions (see
 [Observability](#observability)). A session that ran while recording was off has nothing to read
 afterward. If the agent is meant to take phone calls and no number routes to it yet, offer to set
 one up (the reach step in `building-livekit-agents`); buying a number costs money, so ask first.
+If the agent has no evals yet, offer to set them up with `writing-livekit-evals` as part of the
+deploy. An eval scores only sessions that end after the eval goes live. 
 
 ## The worker process model
 
