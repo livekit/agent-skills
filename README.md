@@ -3,7 +3,7 @@
 Skills that teach AI coding agents (Claude Code, Cursor, Codex, Gemini CLI, and anything else that
 reads the [Agent Skills](https://agentskills.io) format) how to build, test, and ship voice agents
 with [LiveKit](https://livekit.io) and the LiveKit Agents SDK for Python and Node.js. Includes a
-Claude Code plugin that bundles the skills with the LiveKit Docs MCP server.
+Claude Code plugin that bundles the skills with the LiveKit API MCP server.
 
 Without these skills, a coding agent working on a LiveKit project guesses at APIs from stale
 training data, ships prompt changes it never tried, and doesn't know the LiveKit tooling exists.
@@ -55,7 +55,8 @@ the rest. `lk agent init` offers to do this for new agent projects.
 
 ### Claude Code
 
-Install the LiveKit plugin. It bundles all ten skills and the LiveKit Docs MCP server.
+Install the LiveKit plugin. It bundles all ten skills and the LiveKit API MCP server, which also
+serves the LiveKit docs tools once you sign in.
 
 Pick one: the plugin or `lk skills install`, not both. Claude Code doesn't deduplicate plugin
 skills against project skills, so with both installed every description loads twice and the copies
@@ -89,9 +90,10 @@ You can also copy the folders you want from `skills/` into your agent's skills d
   `lk agent simulate`, and the `lk agent` deploy commands. Install or update it from the [CLI docs](https://docs.livekit.io/intro/basics/cli).
   The skills check for the commands they need and will tell you to update if one is missing.
 - **A LiveKit Cloud project**, with `lk` authenticated to it, for simulations and deployment.
-- **The LiveKit Docs MCP server** (optional, and already set up by `lk skills install` and the
-  Claude Code plugin). It's the same source `lk docs` uses, with less friction. Setup for each
-  coding agent is at [docs.livekit.io/intro/mcp-server](https://docs.livekit.io/intro/mcp-server/).
+- **The LiveKit Docs MCP server** (optional, and already set up by `lk skills install`). It's the
+  same source `lk docs` uses, with less friction. The Claude Code plugin doesn't need it: the
+  LiveKit API MCP server serves the same docs tools. Setup for each coding agent is at
+  [docs.livekit.io/intro/mcp-server](https://docs.livekit.io/intro/mcp-server/).
 
 ## Data and privacy
 
@@ -100,8 +102,9 @@ also connects to the LiveKit API MCP server at `https://api.livekit.cloud/mcp`. 
 LiveKit and approve the app with OAuth, and it can do only what your role in each project allows.
 When a skill or a tool reads session data from LiveKit Cloud, such as transcripts, logs, and
 traces, that data goes into your coding agent's context like any other command output. The skills
-and plugin store nothing themselves. The Claude Code plugin also connects to the LiveKit Docs MCP
-server at `https://docs.livekit.io/mcp`, which receives your docs searches. See LiveKit's
+and plugin store nothing themselves. The LiveKit API MCP server also serves the docs tools: it
+forwards your docs searches to the LiveKit Docs MCP server at `https://docs.livekit.io/mcp`, and
+doesn't send who you are. See LiveKit's
 [privacy policy](https://livekit.io/legal/privacy-policy) and
 [terms of service](https://livekit.io/legal/terms-of-service).
 
