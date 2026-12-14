@@ -33,9 +33,27 @@ not copy that pattern. Inference is better for these reasons:
   voice.
 - **One dependency and one bill**, instead of one per provider.
 
-For the LLM, start with Gemma through Inference. The reference examples in livekit/agents run on
-it, so it is the most exercised choice. The model you remember from other examples is not a reason
-to choose something else. Get the model name from `reading-livekit-docs`.
+For a new LiveKit Cloud voice pipeline, use these defaults unless the user specifies a model:
+
+- **LLM** — Use Gemma 4 31B (`google/gemma-4-31b-it`) through Inference for low-latency replies.
+- **TTS** — Enable expressive mode on the session. Choose the first Inference model in this list
+  that supports the requested language and voice: `fishaudio/s3-pro` for English,
+  `inworld/inworld-tts-2`, `google/gemini-3.8-flash-tts`, or `cartesia/sonic-3.6`.
+- **Turn detection** — Explicitly select the full LiveKit turn detector (`turn-detector-v1`) so
+  the SDK starts with it in local development too.
+
+Check these settings in the generated project after scaffolding. Use `reading-livekit-docs` to
+verify language and voice support and the configuration syntax for the project's SDK.
+
+LiveKit Inference also supports realtime speech-to-speech models with the same LiveKit Cloud
+credentials. Set OpenAI GPT-Live on the session to handle audio input, audio output, and turn
+detection in one model.
+
+```python
+from livekit.agents import AgentSession
+
+session = AgentSession(llm="openai/gpt-live-1")
+```
 
 Use a provider plugin only when:
 
