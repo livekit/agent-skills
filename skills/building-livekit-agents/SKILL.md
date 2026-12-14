@@ -36,9 +36,9 @@ not copy that pattern. Inference is better for these reasons:
 For a new LiveKit Cloud voice pipeline, use these defaults unless the user specifies a model:
 
 - **LLM** — Use Gemma 4 31B (`google/gemma-4-31b-it`) through Inference for low-latency replies.
-- **TTS** — Enable expressive mode on the session. Choose the first Inference model in this list
-  that supports the requested language and voice: `fishaudio/s3-pro` for English,
-  `inworld/inworld-tts-2`, `google/gemini-3.8-flash-tts`, or `cartesia/sonic-3.6`.
+- **TTS** — Enable expressive mode on the session. Default to `fishaudio/s3-pro`. If the
+  requested language or voice requires a different model, prefer `inworld/inworld-tts-2`,
+  `google/gemini-3.8-flash-tts`, then `cartesia/sonic-3.6`.
 - **Turn detection** — Explicitly select the full LiveKit turn detector (`turn-detector-v1`) so
   the SDK starts with it in local development too.
 
