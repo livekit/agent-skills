@@ -2,19 +2,14 @@
 
 ## Contents
 - When code must act on what was said
-- When the LLM should do the work
 - Choosing a threshold from your own calls
 - When a check fails
 - Testing a new decision or threshold
 
-A decision model answers questions about the conversation that you define in advance: the
-probability that a statement is true, one option from a list, or a position on a scale, which can
-fall between two levels. It writes no text. Your code reads the answer and acts on it. The request
-runs outside the agent's LLM, so the agent's instructions and tool list stay the same. This
-reference covers when and how to use one. Get the SDK names, the supported models, and the
-per-turn guardrail API from `reading-livekit-docs`; they change, and the patterns below don't. If
-the installed SDK has no per-turn guardrail, call the decision model from a turn hook, or ask the
-user before you upgrade the SDK.
+This reference covers when and how to use a decision model. Get the SDK names, the supported
+models, and the per-turn guardrail API from `reading-livekit-docs`; they change, and the patterns
+below don't. If the installed SDK has no per-turn guardrail, call the decision model from a turn
+hook, or ask the user before you upgrade the SDK.
 
 ## When code must act on what was said
 
@@ -25,61 +20,34 @@ and the action.
 Good fits share one shape. The question is fixed before the call. The answer is yes or no, one of a
 few options, or a position on a scale. Your code acts on the answer the same way every time.
 
-In this reference, a guardrail is a set of checks that ask a decision model about every turn. Its
-checks apply to the whole session, so they keep running for every agent after a handoff. With a
-realtime model, some checks and some actions aren't available, because the model produces its own
-audio and tool calls, and can detect turns itself. Check the docs for what applies before you
-choose a pattern.
+In this reference, a guardrail is a set of checks that ask a decision model about every turn.
+Before you choose a pattern, check the docs for how a check behaves: where in the turn it runs,
+what it can and can't stop, and how long the reply waits for it. Also check what changes after a
+handoff, when a check runs a tool, and with a realtime model.
 
 - **Gate the user's turn.** Before the agent replies, check the turn against a rule: abuse, a topic
   the agent must not discuss, a request for professional advice. Stop the reply, speak a fixed
   message, or steer the LLM with extra instructions for that turn only. The turn ends after a fixed
   message, so it states a fact and promises no action, such as a transfer or a lookup. To act, run
-  the tool from the answer, as in the routing pattern below. The check can run while the user
-  speaks, so it usually adds little delay, but the reply waits for it up to the check's time limit.
-  A check that runs out of time fails.
+  the tool from the answer, as in the routing pattern below.
 - **Check the agent's reply before it's spoken.** Check each sentence that the LLM generates against
-  a rule, such as a promise the business can't keep. The check sees the reply so far, so write the
-  prompt about its last sentence. A sentence that breaks the rule stops the reply there, and its
-  replacement message follows the same rule. The first sentence waits for its check, so this adds
-  delay before the agent starts to speak. The check stops speech, not effects. Text that your code
-  speaks directly isn't checked. A tool that the LLM called in the same reply can still run, and
-  its result can start another reply. So keep the real enforcement in code, too: a refund tool
-  checks that the refund is allowed, whatever the agent said.
+  a rule, such as a promise the business can't keep. A sentence that breaks the rule stops the
+  reply there, and its replacement message follows the same rule. The check stops speech, not
+  effects. So keep the real enforcement in code, too: a refund tool checks that the refund is
+  allowed, whatever the agent said.
 - **Route without an LLM step.** When the caller asks for a person or a specialist, run the handoff
   or the transfer tool directly from the answer. Your code can pass the arguments it owns, such as
-  a configured transfer number. The tool must exist on whichever agent is active when the check
-  runs, so after a handoff either give the next agent the same tool or limit the check to one agent.
-  If the agent must speak after the tool runs, have the tool return a short result. Unless you also
-  force a tool choice, a tool that returns nothing, or only hands off, gets no reply. When an
-  argument comes from the conversation, such as an order number, force the LLM to call that tool
-  and let it write the arguments.
+  a configured transfer number. When an argument comes from the conversation, such as an order
+  number, force the LLM to call that tool and let it write the arguments.
 - **Confirm before an action you can't undo.** A decision model can interpret the caller's answer,
   but it only replaces that interpretation step. Its answer is the model's reading, the same as a
   tool call, and code still ties it to the message, the review the caller heard, and the current
-  version of the action, as `state-and-effects.md` describes. Give the check enough of the
-  conversation to know what the caller agreed to. Run the check only while the question is open,
-  so a yes to something else doesn't start the action. Ask about yes and no as two decisions, so
-  code can tell a refusal from an unclear answer. Run the action only on a clear yes. If the caller
-  refuses, don't ask again. If the answer is unclear, keep the question open and let the LLM reply
-  as usual. If the caller adds a condition or a correction, update the action and review it again.
+  version of the action, as `state-and-effects.md` describes. If the caller adds a condition or a
+  correction, update the action and review it again.
 - **Score and label.** Urgency, intent, sentiment, or outcome, for analytics or to adapt the
   conversation. When nothing in the reply depends on the answer, evaluate it outside the turn so
   the caller never waits for it. For labels and scores on finished production sessions, use
   `writing-livekit-evals` instead.
-
-## When the LLM should do the work
-
-A decision model can't write text, and each request adds cost and latency to the turn. Leave these
-to the LLM:
-
-- **Tool arguments.** Dates, order numbers, and other values from the conversation. If the tool must
-  run, force the tool choice and let the LLM fill in the arguments.
-- **Replies to tool results.** Anything that depends on what a tool returned.
-- **Open-ended reasoning.** Questions without a fixed set of answers, such as how to fix the
-  caller's problem.
-- **Questions the LLM already gets right.** If the LLM handles a case correctly in its reply, a
-  separate decision request only adds a round trip.
 
 ## Choosing a threshold from your own calls
 
@@ -114,11 +82,6 @@ choice. Choose the result for each check:
 - **Block the reply** for safety and compliance checks, where a missed check costs more than a lost
   reply. The caller hears nothing for that turn, so give a blocking check a fallback model that you
   tested.
-
-A check that runs after a message plays can't block anything. When your code calls the decision
-model directly instead of through a check, a failed request raises an error, and a failed decision
-is missing from the results while the others return. Nothing fills in a default, so handle both
-cases.
 
 Put decisions in one check when they run at the same point and share the same failure result, so
 the turn makes one request. Keep an optional score out of a check that blocks for safety, because
