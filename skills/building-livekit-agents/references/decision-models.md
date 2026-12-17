@@ -1,11 +1,11 @@
 # Decision models
 
 ## Contents
-- Use one where code needs an answer about meaning
-- Keep this work with the LLM
-- Pick each threshold from your own calls
-- Decide what a failed check means
-- Test it like a prompt change
+- When code must act on what was said
+- When the LLM should do the work
+- Choosing a threshold from your own calls
+- When a check fails
+- Testing a new decision or threshold
 
 A decision model answers questions about the conversation that you define in advance: the
 probability that a statement is true, one option from a list, or a position on a scale, which can
@@ -16,11 +16,11 @@ per-turn guardrail API from `reading-livekit-docs`; they change, and the pattern
 the installed SDK has no per-turn guardrail, call the decision model from a turn hook, or ask the
 user before you upgrade the SDK.
 
-## Use one where code needs an answer about meaning
+## When code must act on what was said
 
-"Never classify intent with code" applies here too. A decision model is how code gets an answer
-about meaning without a regex or a keyword list: the model interprets, and your code owns the
-threshold and the action.
+"Never classify intent with code" applies here too. A decision model lets code act on what was
+said without a regex or a keyword list: the model interprets, and your code owns the threshold
+and the action.
 
 Good fits share one shape. The question is fixed before the call. The answer is yes or no, one of a
 few options, or a position on a scale. Your code acts on the answer the same way every time.
@@ -68,7 +68,7 @@ choose a pattern.
   the caller never waits for it. For labels and scores on finished production sessions, use
   `writing-livekit-evals` instead.
 
-## Keep this work with the LLM
+## When the LLM should do the work
 
 A decision model can't write text, and each request adds cost and latency to the turn. Leave these
 to the LLM:
@@ -81,7 +81,7 @@ to the LLM:
 - **Questions the LLM already gets right.** If the LLM handles a case correctly in its reply, a
   separate decision request only adds a round trip.
 
-## Pick each threshold from your own calls
+## Choosing a threshold from your own calls
 
 A probability or a score is a number, not a verdict, and the model applies no threshold. The
 cut-off is yours. A guessed one is the usual reason a guardrail never fires, or fires on everyone.
@@ -102,7 +102,7 @@ choice, because some providers don't return its probabilities.
 Write each decision prompt as one plain statement or question about the conversation, with one
 rule per decision. A prompt that combines two rules returns a score that no single threshold fits.
 
-## Decide what a failed check means
+## When a check fails
 
 A request can time out or fail, and a model can return no answer for one decision. In a check on
 the user's turn or on the agent's sentences, a missing answer for any decision fails the whole
@@ -126,7 +126,7 @@ the score's missing answer would block the reply. Score the agent's messages wit
 runs after each message plays, so it never delays a reply. Set each check's time limit to fit your
 latency budget.
 
-## Test it like a prompt change
+## Testing a new decision or threshold
 
 A new decision prompt or threshold changes behavior as much as an instruction edit does. Pin each
 rule with `testing-livekit-agents`: one turn that must trigger it, and the nearest turn that must

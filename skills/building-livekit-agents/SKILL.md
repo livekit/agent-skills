@@ -157,21 +157,22 @@ the demo and fail in production" have that line blurred somewhere.
 - **One authoritative state object per session**, and keep model-supplied facts separate from
   trusted identity, the clock, ids, and receipts.
 
-## Decision models: questions you can define in advance
+## Decision models: when code must decide from what was said
 
-Some answers about meaning belong to your code: whether to stop a reply, hand off to a person, or
-label the call. For those, use a decision model instead of a regex or another instruction in the
-LLM's prompt. It answers named questions with a probability, an option, or a score. It writes no
-text, and it runs outside the LLM, so the agent's context and tools don't grow. Your code owns the
+When your code must decide from what was said, such as whether to stop a reply, hand off to a
+person, or label the call, use a decision model instead of a regex or another instruction in the
+LLM's prompt. It answers questions you define in advance with a probability, an option, or a
+score. It runs outside the LLM, so the agent's context and tools don't grow. Your code owns the
 threshold and the action.
 
-A decision model doesn't write tool arguments, reply to tool results, or reason without a fixed
-set of answers; keep that work with the LLM. It also adds cost and latency to the turn, so skip it
-for a question the LLM already gets right in its reply.
+A decision model doesn't write free text, such as tool arguments or a reply to a tool result, and
+it can't answer a question without a fixed set of answers. Keep that work with the LLM. It also
+adds cost and latency to the turn, so skip it for a question the LLM already gets right in its
+reply.
 
-Read `references/decision-models.md` before you add a guardrail, a routing check, or a scoring
-decision. It covers which pattern fits each use, how to pick a threshold from labeled calls instead
-of guessing one, and what a failed check should do.
+Read `references/decision-models.md` when you need to block or steer a reply, route a caller
+without waiting for the LLM, confirm before an action you can't undo, or score a call. Also read
+it before you set a threshold or choose what happens when a check fails.
 
 ## Make every change mean exactly one thing
 
@@ -233,7 +234,8 @@ production, and move on.
 - Turn-level tests: `testing-livekit-agents`
 - Whole-conversation testing: `writing-livekit-scenarios`, `running-livekit-simulations`
 - State, approvals, commits, delivery, closing: `references/state-and-effects.md`
-- Guardrails, routing, and scoring with a decision model: `references/decision-models.md`
+- Blocking or steering a reply, routing, confirming, or scoring with a decision model:
+  `references/decision-models.md`
 - Deploying it and keeping it healthy in production: `operating-livekit-agents`
 - After a prompt, tool or model change to a live agent, checking its production evals still fit:
   `writing-livekit-evals`
